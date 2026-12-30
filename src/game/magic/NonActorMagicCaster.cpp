@@ -9,6 +9,13 @@
 #include "shared/ManagedObject.h"
 #include "BSExtraData.h"
 #include "NiAVObject.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "MagicTarget.h"
+#include "types/MagicCaster.h"
+#include "types/ExtraMagicCaster.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x140c772b0
 namespace ns_NonActorMagicCaster_lambda_3917b636_operator_call {
@@ -51,7 +58,6 @@ extern "C" void ExtraMagicCaster_dtor(void* a1);
 extern char NonActorMagicCaster_vftable;
 extern void* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
-class TESObjectREFR;
 struct NonActorMagicCaster {
     virtual void update() {}
 
@@ -280,7 +286,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-class Actor : public TESObjectREFR {};
 
 template <class T>
 class NiPointer
@@ -297,7 +302,6 @@ public:
     T* m_pObject;   // 0x0
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -307,35 +311,12 @@ public:
 };
 
 class MagicItem;
-class MagicTarget;
 
 namespace MagicSystem {
 enum CannotCastReason : int;
 }
 
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-    virtual void Update(float afDelta);
-    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
-    virtual MagicTarget* FindTouchTarget();
-    virtual void RequestCastImpl();
-    virtual bool StartChargeImpl();
-    virtual void StartReadyImpl();
-    virtual void StartCastImpl();
-    virtual void FinishCastImpl();
-    virtual void InterruptCastImpl(bool);
-    virtual void SpellCast(bool, unsigned int, MagicItem*);
-    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
-    virtual TESObjectREFR* GetCasterStatsObject() const;
-    virtual Actor* GetCasterAsActor() const;   // slot 13
 
-    char pad08[0x40];
-};
-
-// The MagicCaster base sits at 0x18.
-class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
 
 class NonActorMagicCaster : public ExtraMagicCaster
 {
@@ -395,7 +376,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-class Actor : public TESObjectREFR {};
 
 template <class T>
 class NiPointer
@@ -406,7 +386,6 @@ public:
     T* m_pObject;   // 0x0
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -415,13 +394,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut) throw();
 };
 
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int) throw();
-};
 
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
 class MagicItem;
 class MagicTarget;
@@ -465,8 +438,6 @@ public:
     char pad08[0x40];
 };
 
-// The MagicCaster base sits at 0x18.
-class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
 
 class NonActorMagicCaster : public ExtraMagicCaster
 {
@@ -505,7 +476,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-class Actor;
 class MagicItem;
 class TESForm
 {
@@ -728,37 +698,13 @@ Manager::Manager()
 }   // namespace ns_NonActorMagicCaster_Manager_ctor
 
 // @f4 0x140c77ad0
-namespace ns_NonActorMagicCaster_GetCasterStatsObject {
-class Actor;
 class MagicItem;
-class MagicTarget;
 
 namespace MagicSystem {
 enum CannotCastReason : int;
 }
 
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-    virtual void Update(float afDelta);
-    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
-    virtual MagicTarget* FindTouchTarget();
-    virtual void RequestCastImpl();
-    virtual bool StartChargeImpl();
-    virtual void StartReadyImpl();
-    virtual void StartCastImpl();
-    virtual void FinishCastImpl();
-    virtual void InterruptCastImpl(bool);
-    virtual void SpellCast(bool, unsigned int, MagicItem*);
-    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
-    virtual TESObjectREFR* GetCasterStatsObject() const;   // slot 12
 
-    char pad08[0x40];
-};
-
-// The MagicCaster base sits at 0x18.
-class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
 
 class NonActorMagicCaster : public ExtraMagicCaster
 {
@@ -774,40 +720,16 @@ TESObjectREFR* NonActorMagicCaster::GetCasterStatsObject() const
 {
     return pCasterObject;
 }
-}   // namespace ns_NonActorMagicCaster_GetCasterStatsObject
 
 // @f4 0x140c77ae0
 namespace ns_NonActorMagicCaster_FinishCastImpl {
-class Actor;
 class MagicItem;
-class MagicTarget;
 
 namespace MagicSystem {
 enum CannotCastReason : int;
 }
 
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-    virtual void Update(float afDelta);
-    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
-    virtual MagicTarget* FindTouchTarget();
-    virtual void RequestCastImpl();
-    virtual bool StartChargeImpl();
-    virtual void StartReadyImpl();
-    virtual void StartCastImpl();
-    virtual void FinishCastImpl();
-    virtual void InterruptCastImpl(bool);
-    virtual void SpellCast(bool, unsigned int, MagicItem*);
-    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
-    virtual TESObjectREFR* GetCasterStatsObject() const;   // slot 12
 
-    char pad08[0x40];
-};
-
-// The MagicCaster base sits at 0x18.
-class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
 
 class NonActorMagicCaster : public ExtraMagicCaster
 {

@@ -30,6 +30,7 @@
 #include "NiAVObject.h"
 #include "MagicTarget.h"
 #include "fields/TESObjectREFR.h"
+#include "types/MagicCaster.h"
 
 // @f4 0x140c62cf0
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
@@ -1534,21 +1535,13 @@ bool MagicCaster::CheckCast(MagicItem*, bool, float* afEffectStrength, MagicSyst
 }   // namespace ns_MagicCaster_CheckCast
 
 // @f4 0x140c66160
-namespace ns_MagicCaster_GetCasterAsActor {
-class Actor;
 
-class MagicCaster
-{
-public:
-    virtual Actor* GetCasterAsActor() const;
-};
 
 // src: PC_PDB_2019 0x140c66160
 Actor* MagicCaster::GetCasterAsActor() const
 {
     return NULL;
 }
-}   // namespace ns_MagicCaster_GetCasterAsActor
 
 // @f4 0x140c66170
 namespace ns_MagicCaster_GetCasterObjectReference {

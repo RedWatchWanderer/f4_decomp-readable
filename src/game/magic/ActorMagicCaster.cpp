@@ -36,6 +36,20 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/Form.h"
 #include "fields/ActorMagicCaster.h"
+#include "types/NiNode.h"
+#include "types/TESRace.h"
+#include "types/bhkWorld.h"
+#include "types/WeaponEnchantmentController.h"
+#include "types/BSLight.h"
+#include "types/BSAnimationGraphManager.h"
+#include "types/BSAnimationGraphEvent.h"
+#include "types/BGSLoadGameSubBuffer.h"
+#include "types/MagicCaster.h"
+#include "types/NiControllerManager.h"
+#include "shared/IAnimationStreamWrite.h"
+#include "types/SimpleAnimationGraphManagerHolder.h"
+#include "types/BGSAction.h"
+#include "types/NiRTTI.h"
 
 // @f4 0x140c52310
 namespace ns_ActorMagicCaster_lambda_3763db3e_ctor {
@@ -281,8 +295,7 @@ void ActorMagicCaster_RequestCastImpl(ActorMagicCaster* self)
 
 // @f4 0x140c52780
 namespace ns_ActorMagicCaster_StartChargeImpl {
-class MagicItem;class NiNode;class TESRace;class bhkWorld;class BGSArtObject;class WeaponEnchantmentController;class BGSArtObjectCloneTask;class BSLight;
-namespace MagicSystem{enum CannotCastReason{UnknownReason};enum CastingSource{SourceUnknown=-1};}
+class MagicItem;class BGSArtObject;class BGSArtObjectCloneTask;namespace MagicSystem{enum CannotCastReason{UnknownReason};enum CastingSource{SourceUnknown=-1};}
 enum DEFAULT_OBJECT{NoDefaultObject=394};
 namespace SourceActionMap{bool DoAction(TESObjectREFR*,DEFAULT_OBJECT);}
 extern DEFAULT_OBJECT gSourceActionMap[][4];
@@ -295,11 +308,9 @@ public:virtual ~MagicCaster();virtual void Update();virtual void CastSpellImmedi
  BSTArray<BSSoundHandle,BSTArrayHeapAllocator> hSounds;BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hDesiredTarget;MagicItem* pCurrentSpell;unsigned int eState;float fCastingTimer,fCurrentSpellCost,fMagnitudeOverride,fNextTargetUpdate,fProjectileTimer;
  void FinishCast();void StartReady();void InterruptCast(bool);
 };
-class BSAnimationGraphManager;class SimpleAnimationGraphManagerLoadingTask;
+class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder:public IAnimationGraphManagerHolder{public:BSTSmartPointer<BSAnimationGraphManager> spAnimationGraphManager;NiPointer<SimpleAnimationGraphManagerLoadingTask> spLoadingTask;};
-struct BSAnimationGraphEvent;
 struct RefAttachTechniqueInput{unsigned char attachTechniqueInput[32];TESObjectREFR* pObject;TESRace* pRace;bhkWorld* pHavokWorld;unsigned int uiCollisionGroup;BSFixedString TechniqueSuffix;};
-class BGSLoadGameSubBuffer{public:unsigned char Buffer[8];};
 class ActorMagicCaster:public MagicCaster,public SimpleAnimationGraphManagerHolder,public BSTEventSink<BSAnimationGraphEvent>{
 public:RefAttachTechniqueInput CastingArtData;NiPointer<BGSArtObjectCloneTask> spCloneTask;Actor* pCasterActor;NiNode* pMagicNode;NiPointer<BSLight> spLight;void(*pfInterruptHandler)();BGSLoadGameSubBuffer LoadGameSubBuffer;BGSArtObject* pWaitingForCastingArt;WeaponEnchantmentController* pWeaponEnchantmentController;float fCostCharged;MagicSystem::CastingSource eCastingSource;unsigned int uiFlags;
  virtual bool StartChargeImpl();
@@ -1106,10 +1117,7 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
 namespace ns_ActorMagicCaster_FailCast {
 enum DEFAULT_OBJECT { DO_COUNT = 0x18a };
 
-class TESObjectREFR;
-class Actor;
 class MagicItem;
-class MagicTarget;
 
 namespace MagicSystem {
 enum CannotCastReason : int;
@@ -1123,28 +1131,6 @@ bool DoAction(Actor* apActor, DEFAULT_OBJECT aeAction);
 // gSourceActionMap from its first eInterruptAction (0xC in) on: a row of four actions for each casting source.
 extern const DEFAULT_OBJECT DAT_143786494[][4];
 
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-    virtual void Update(float afDelta);
-    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
-    virtual MagicTarget* FindTouchTarget();
-    virtual void RequestCastImpl();
-    virtual bool StartChargeImpl();
-    virtual void StartReadyImpl();
-    virtual void StartCastImpl();
-    virtual void FinishCastImpl();
-    virtual void InterruptCastImpl(bool);
-    virtual void SpellCast(bool, unsigned int, MagicItem*);
-    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
-    virtual TESObjectREFR* GetCasterStatsObject() const;
-    virtual Actor* GetCasterAsActor() const;   // slot 13
-
-    void SetCurrentSpell(MagicItem* apSpell);
-
-    char pad08[0x40];
-};
 
 class ActorMagicCaster : public MagicCaster
 {
@@ -2204,17 +2190,8 @@ public:
 };
 
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019
-class NiControllerManager;
 class BGSSaveGameBuffer;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2224,15 +2201,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -2314,16 +2282,8 @@ public:
     TESForm* pForm;             // 28
 };
 
-class NiAVObject;
-class NiObjectNET;
 class BGSArtObject;
 
-// src: PC_PDB_2019
-class NiControllerManager
-{
-public:
-    static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject);
-};
 
 // src: PC_PDB_2019 (NiPointer<NiAVObject>)
 struct NiAVObjectPointer
@@ -2344,12 +2304,6 @@ public:
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
 
-// src: PC_PDB_2019
-class IAnimationStreamWrite
-{
-public:
-    virtual ~IAnimationStreamWrite() {}
-};
 
 // src: PC_PDB_2019
 class AnimationStreamSaveGame : public IAnimationStreamWrite
@@ -2361,21 +2315,7 @@ public:
     BGSSaveGameBuffer* pSaveGameBuffer;     // 08
 };
 
-// src: PC_PDB_2019
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
 
-    bool SaveAnimationGraphManager(IAnimationStreamWrite& arStream, bool abSaveAll) const;
-};
-
-// src: PC_PDB_2019
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
-{
-public:
-    uint8_t pad08[0x18 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSTEventSink<BSAnimationGraphEvent>)
 class AnimationGraphEventSink
@@ -2421,9 +2361,6 @@ public:
 // src: PC_PDB_2019
 class BGSArtObjectCloneTask;
 class Actor;
-class NiNode;
-class BSLight;
-class WeaponEnchantmentController;
 class ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManagerHolder, public AnimationGraphEventSink
 {
 public:
@@ -2885,7 +2822,6 @@ namespace ns_ActorMagicCaster_AttachLight {
 
 struct LocalActor;
 struct LocalMagicItem;
-struct NiNode;
 struct NiLight;
 struct BSLight;
 struct LocalTESObjectLIGH;
@@ -3344,7 +3280,6 @@ uint8_t ActorMagicCaster_InitializeAnimationGraphVariables(uint64_t self, uint64
 }   // namespace ns_ActorMagicCaster_InitializeAnimationGraphVariables
 
 // @f4 0x140c548b0
-namespace ns_ActorMagicCaster_CreateAnimationChannels {
 extern const unsigned char BSAnimationGraphChannel_vftable[];
 extern const unsigned char BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -3423,7 +3358,6 @@ bool ActorMagicCaster::CreateAnimationChannels(void* arChannelA)  // src: PC_PDB
     etMemContextS = marker.saved;
     return true;
 }
-}   // namespace ns_ActorMagicCaster_CreateAnimationChannels
 
 // @f4 0x140c549b0
 namespace ns_ActorMagicCaster_SetupAnimEventSinks {
@@ -3938,7 +3872,6 @@ enum DEFAULT_OBJECT : int; // src: PC_PDB_2019
 
 // src: modding community action form hierarchy
 class BGSKeyword : public TESForm {};
-class BGSAction : public BGSKeyword {};
 
 
 // src: modding community default object manager layout
@@ -5340,24 +5273,14 @@ void BSTArray_DestructItems_MagicSystem()
 }   // namespace ns_BSTArray_DestructItems_MagicSystem
 
 // @f4 0x140c56420
-namespace ns_BSLight_GetLight {
 class NiLight;
 
-class BSLight
-{
-public:
-    NiLight* GetLight() const;
-
-    char pad00[0xB8];
-    NiLight* spLight;   // 0xB8
-};
 
 // src: PC_PDB_2019 0x140c56420
 NiLight* BSLight::GetLight() const
 {
     return spLight;
 }
-}   // namespace ns_BSLight_GetLight
 
 // @f4 0x140c56430
 namespace ns_ActorMagicCaster_IsFlagSet {
@@ -5409,13 +5332,6 @@ bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI) const
 }   // namespace ns_BSTempEffect_IsKindOf_ActorMagicCaster
 
 // @f4 0x140c56480
-namespace ns_BSTempEffect_IsKindOf_ActorMagicCaster_2 {
-class NiRTTI
-{
-public:
-    const char* m_pcName;         // 0x0
-    const NiRTTI* m_pkBaseRTTI;   // 0x8
-};
 
 class BSTempEffect
 {
@@ -5439,7 +5355,6 @@ bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject)
     }
     return false;
 }
-}   // namespace ns_BSTempEffect_IsKindOf_ActorMagicCaster_2
 
 // @f4 0x140c564c0
 namespace ns_ReticuleController_LoadGame {

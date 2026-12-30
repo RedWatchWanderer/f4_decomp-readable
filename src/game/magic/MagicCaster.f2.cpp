@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "types/BGSAttackData.h"
 
 // @f4 0x140c62ef0
 namespace ns_MagicCaster_Update {
@@ -543,7 +544,6 @@ float MagicCaster::GetCurrentSpellCost()
 
 // @f4 0x140c684e0
 namespace ns_MagicCaster_CheckPotentialTouchTarget {
-class BGSAttackData;
 class TESObjectREFR
 {
 public:
